@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 
 from dotenvpick.check import exist, value
-from dotenvpick.loader import load, prepare
 from dotenvpick.gh_mask import mask
+from dotenvpick.loader import load, prepare
 
 
 def main() -> None:
@@ -28,10 +28,13 @@ def main() -> None:
     load_parser.add_argument(
         "--root",
         type=Path,
-        default=Path("."),
+        default=Path(),
         help="root directory containing the files; defaults to the current directory",
     )
-    mask_parser = commands.add_parser("gh-mask", help="mask JSON from stdin and write GitHub output")
+    mask_parser = commands.add_parser(
+        "gh-mask",
+        help="mask JSON from stdin and write GitHub output",
+    )
     mask_parser.add_argument(
         "--visible",
         default="[]",

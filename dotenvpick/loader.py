@@ -22,9 +22,13 @@ def prepare(sources: dict[str, Any]) -> list[str]:
         path = PurePosixPath(file)
         if path.is_absolute() or ".." in path.parts or not path.parts:
             raise SystemExit(f"File must be relative to the root for source {name}")
-        if not isinstance(keys, list) or not keys or any(
-            not isinstance(key, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key)
-            for key in keys
+        if (
+            not isinstance(keys, list)
+            or not keys
+            or any(
+                not isinstance(key, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key)
+                for key in keys
+            )
         ):
             raise SystemExit(f"keys must be a nonempty list of variable names for source {name}")
         if len(keys) != len(set(keys)):
